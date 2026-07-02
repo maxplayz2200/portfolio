@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxence Chainet — Designer & développeur web indépendant</title>
+<meta name="description" content="Je conçois des sites vitrines sur-mesure pour les commerces et établissements français : design d'exception, animations soignées, résultats concrets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0E10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='32' font-weight='900' fill='%23D8B36A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0E10;
+    --fg:#F2F0EC;
+    --muted:#8D8A83;
+    --accent:#D8B36A;
+    --line:rgba(242,240,236,.14);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scrollbar-width:thin}
+  /* native smooth scroll only when Lenis is unavailable (JS adds the class) */
+  html.native-smooth{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:var(--bg);color:var(--fg);
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .6s ease;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Archivo',sans-serif;line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none;cursor:pointer}
+  button{cursor:pointer}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+  /* ---------- grain ---------- */
+  .grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---------- preloader ---------- */
+  #preloader{position:fixed;inset:0;z-index:3000;background:#0A0A0B;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(24px,4vw,56px)}
+  #preloader .pl-name{font-family:'Archivo';font-weight:900;text-transform:uppercase;font-size:clamp(.9rem,1.6vw,1.1rem);letter-spacing:.28em;color:var(--fg)}
+  #preloader .pl-count{font-family:'Archivo';font-weight:900;font-size:clamp(4rem,12vw,10rem);line-height:.85;color:var(--fg);font-variant-numeric:tabular-nums}
+  body.no-anim #preloader{display:none}
+
+  /* ---------- custom cursor ---------- */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:2500;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+  .cursor-dot{width:8px;height:8px;background:var(--accent)}
+  .cursor-dot,.cursor-ring{opacity:0;transition:opacity .3s}
+  body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{opacity:1}
+  .cursor-ring{transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),background-color .35s,border-color .35s}
+  .cursor-ring{width:44px;height:44px;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;
+    transition:width .35s var(--ease),height .35s var(--ease),background-color .35s,border-color .35s}
+  .cursor-ring span{font-family:'Archivo';font-weight:800;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#0E0E10;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .cursor-ring.is-label{width:96px;height:96px;background:var(--accent);border-color:var(--accent)}
+  .cursor-ring.is-label span{opacity:1}
+  .cursor-ring.is-hover{width:64px;height:64px;background:rgba(216,179,106,.18)}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+
+  /* ---------- header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:1000;color:var(--fg)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px}
+  .logo{font-family:'Archivo';font-weight:900;text-transform:uppercase;font-size:.95rem;letter-spacing:.16em}
+  .logo sup{color:#D8B36A;font-size:.6em}
+  nav{display:flex;gap:34px;align-items:center}
+  nav a{font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;position:relative;padding:6px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  .header-meta{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+  @media(max-width:900px){nav a{display:none}.header-meta{display:none}}
+
+  /* ---------- burger + mobile overlay ---------- */
+  .burger{display:none;background:none;border:none;color:inherit;width:48px;height:48px;flex-direction:column;justify-content:center;align-items:flex-end;gap:7px;padding:10px}
+  .burger span{display:block;height:2px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease),width .35s var(--ease)}
+  .burger span:nth-child(1){width:26px}
+  .burger span:nth-child(2){width:18px}
+  @media(max-width:900px){.burger{display:flex}}
+  .m-menu{position:fixed;inset:0;z-index:1800;background:#0A0A0B;color:#F2F0EC;display:flex;flex-direction:column;justify-content:space-between;padding:26px clamp(20px,6vw,48px) 40px;transform:translateY(-102%);transition:transform .55s var(--ease);visibility:hidden}
+  .m-menu.open{transform:translateY(0);visibility:visible}
+  .m-top{display:flex;justify-content:space-between;align-items:center}
+  .m-top .logo{color:#F2F0EC}
+  .m-close{background:none;border:1.5px solid rgba(242,240,236,.3);border-radius:50%;width:48px;height:48px;color:#F2F0EC;display:flex;align-items:center;justify-content:center;transition:border-color .25s,transform .25s}
+  .m-close:hover{border-color:var(--accent);transform:rotate(90deg)}
+  .m-close svg{width:20px;height:20px}
+  .m-links{display:flex;flex-direction:column;gap:6px}
+  .m-links a{font-family:'Archivo';font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.15;letter-spacing:-.01em;display:flex;align-items:baseline;gap:14px;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s var(--ease),color .25s}
+  .m-menu.open .m-links a{opacity:1;transform:none}
+  .m-menu.open .m-links a:nth-child(1){transition-delay:.15s}
+  .m-menu.open .m-links a:nth-child(2){transition-delay:.22s}
+  .m-menu.open .m-links a:nth-child(3){transition-delay:.29s}
+  .m-menu.open .m-links a:nth-child(4){transition-delay:.36s}
+  .m-links a small{font-family:'Space Grotesk';font-weight:400;font-size:.85rem;color:var(--accent);letter-spacing:.1em}
+  .m-links a:active,.m-links a:hover{color:var(--accent)}
+  .m-foot{display:flex;flex-direction:column;gap:10px;font-size:.85rem;color:#8D8A83}
+  .m-foot a{color:#F2F0EC;border-bottom:1px solid rgba(242,240,236,.25);width:max-content;padding-bottom:2px}
+  .m-foot a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;padding-bottom:5vh;overflow:hidden}
+  .hero-kicker{display:flex;align-items:center;gap:16px;font-size:clamp(.72rem,1vw,.85rem);letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:3.5vh}
+  .hero-kicker::before{content:"";width:52px;height:1.5px;background:var(--accent)}
+  .hero-title{font-size:clamp(3.4rem,12.5vw,12.5rem);line-height:.88}
+  .hero-title .row{display:block;overflow:hidden;padding:.04em 0}
+  .hero-title .row:nth-child(2){color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+  .hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:5vh;flex-wrap:wrap}
+  .hero-sub p{max-width:44ch;color:var(--muted);font-size:clamp(.98rem,1.3vw,1.12rem)}
+  .hero-sub p b{color:var(--fg);font-weight:500}
+  .hero-scroll{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .hero-scroll svg{width:14px;height:14px;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+
+  /* split lines helper */
+  .line{display:block;overflow:hidden}
+  .line .inner{display:inline-block;will-change:transform}
+  .ch{display:inline-block;will-change:transform}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;position:relative}
+  .marquee-track{display:flex;width:max-content;will-change:transform}
+  .marquee-track span{display:flex;align-items:center;gap:48px;padding-right:48px;font-family:'Archivo';font-weight:800;font-size:clamp(1rem,2vw,1.5rem);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--fg)}
+  .marquee-track i{width:10px;height:10px;background:var(--accent);border-radius:50%;flex:none}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(90px,12vh,150px) 0;position:relative}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:28px;margin-bottom:clamp(48px,7vh,84px);flex-wrap:wrap}
+  .sec-title{font-size:clamp(2.4rem,6vw,5.2rem)}
+  .sec-title em{font-style:normal;color:var(--accent)}
+  .sec-title .ch:last-child{color:var(--accent)}
+  .sec-count{font-family:'Space Grotesk';font-size:.85rem;letter-spacing:.2em;color:var(--muted)}
+
+  /* ---------- works ---------- */
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vh,64px) 0;border-top:1px solid var(--line)}
+  .work:last-child{border-bottom:1px solid var(--line)}
+  .work:nth-child(even) .work-media{order:2}
+  .work-media{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:16/11;cursor:pointer}
+  .work-media img{width:100%;height:120%;object-fit:cover;will-change:transform;transition:scale .8s var(--ease)}
+  .work-media:hover img{scale:1.06}
+  .work-tag{position:absolute;top:18px;left:18px;z-index:2;background:rgba(14,14,16,.72);backdrop-filter:blur(8px);color:var(--fg);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:9px 16px;border-radius:999px}
+  .work-info .num{font-family:'Space Grotesk';font-size:.85rem;letter-spacing:.2em;color:var(--accent);display:block;margin-bottom:14px}
+  .work-info h3{font-size:clamp(1.8rem,3.6vw,3.1rem);margin-bottom:16px}
+  .work-info p{color:var(--muted);max-width:44ch;margin-bottom:24px}
+  .work-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:30px}
+  .work-meta div{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  .work-meta small{display:block;color:var(--muted);margin-bottom:2px;font-size:.68rem}
+  .link-arrow{display:inline-flex;align-items:center;gap:12px;font-family:'Archivo';font-weight:800;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;padding-bottom:6px;border-bottom:1.5px solid var(--accent);transition:gap .3s var(--ease),color .3s}
+  .link-arrow:hover{gap:20px;color:var(--accent)}
+  .link-arrow svg{width:16px;height:16px;flex:none}
+  @media(max-width:860px){.work{grid-template-columns:1fr}.work:nth-child(even) .work-media{order:0}}
+
+  /* ---------- services ---------- */
+  .service{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(30px,5vh,48px) clamp(8px,1.5vw,20px);border-top:1px solid var(--line);overflow:hidden;cursor:pointer}
+  .service:last-child{border-bottom:1px solid var(--line)}
+  .service::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:0}
+  .service:hover::before{transform:scaleY(1);transform-origin:top}
+  .service>*{position:relative;z-index:1;transition:color .4s}
+  .service:hover .s-num,.service:hover h3,.service:hover p{color:var(--bg)}
+  .service:hover .s-arrow{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
+  .s-num{font-family:'Space Grotesk';font-size:.9rem;letter-spacing:.16em;color:var(--accent);min-width:52px}
+  .service h3{font-size:clamp(1.5rem,3.4vw,2.7rem);margin-bottom:6px}
+  .service p{color:var(--muted);max-width:60ch;font-size:.95rem}
+  .s-arrow{width:56px;height:56px;border:1.5px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .45s var(--ease),background .3s,border-color .3s;flex:none}
+  .s-arrow svg{width:20px;height:20px}
+  @media(max-width:700px){.service{grid-template-columns:auto 1fr}.s-arrow{display:none}}
+
+  /* ---------- approche ---------- */
+  .apropos-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:start}
+  .apropos-txt .big{font-family:'Archivo';font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.3}
+  .apropos-txt .big em{font-style:normal;color:var(--accent)}
+  .apropos-txt>p{color:var(--muted);margin-top:26px;max-width:56ch}
+  .pillars{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .pillar{display:flex;gap:22px;padding:26px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+  .pillar b{font-family:'Archivo';font-weight:900;font-size:1.6rem;color:var(--accent);min-width:74px;font-variant-numeric:tabular-nums}
+  .pillar div{flex:1}
+  .pillar strong{display:block;font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.98rem;margin-bottom:4px}
+  .pillar small{color:var(--muted);font-size:.9rem;line-height:1.55;display:block}
+  @media(max-width:860px){.apropos-grid{grid-template-columns:1fr}}
+
+  /* ---------- contact ---------- */
+  .contact{min-height:88svh;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden}
+  .contact .avail{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);justify-content:center;margin-bottom:4vh}
+  .contact .avail i{width:9px;height:9px;border-radius:50%;background:#5FBF77;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(95,191,119,.5)}50%{box-shadow:0 0 0 8px rgba(95,191,119,0)}}
+  .contact-title{font-size:clamp(3rem,11vw,10.5rem);line-height:.9}
+  .contact-title .row{display:block;overflow:hidden;padding:.045em 0}
+  .contact-title .row:last-child{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+  .contact-cta{margin-top:6vh;display:flex;justify-content:center}
+  .btn-big{position:relative;display:inline-flex;align-items:center;gap:16px;font-family:'Archivo';font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.85rem,1.4vw,1rem);color:var(--bg);background:var(--accent);border:none;border-radius:999px;padding:clamp(20px,2.6vw,28px) clamp(34px,4vw,52px);overflow:hidden;transition:transform .3s var(--ease)}
+  .btn-big .fill{position:absolute;inset:0;background:var(--fg);border-radius:inherit;transform:translateY(101%);transition:transform .45s var(--ease)}
+  .btn-big:hover .fill{transform:translateY(0)}
+  .btn-big span{position:relative;z-index:1}
+  .btn-big svg{position:relative;z-index:1;width:18px;height:18px}
+  .contact-mail{margin-top:26px;color:var(--muted);font-size:.92rem;letter-spacing:.04em}
+  .contact-mail a{border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
+  .contact-mail a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ---------- contact form ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,5vw,72px);margin-top:7vh;text-align:left;max-width:1060px;margin-left:auto;margin-right:auto}
+  .c-form{display:flex;flex-direction:column;gap:22px}
+  .f-row{display:flex;flex-direction:column;gap:8px}
+  .f-row label{font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .f-row label b{color:var(--accent);font-weight:600}
+  .f-row input,.f-row select,.f-row textarea{
+    background:transparent;border:none;border-bottom:1.5px solid var(--line);color:var(--fg);
+    font-family:'Space Grotesk',sans-serif;font-size:1.05rem;padding:12px 2px;border-radius:0;
+    transition:border-color .3s;min-height:48px;-webkit-appearance:none;appearance:none}
+  .f-row textarea{resize:vertical;min-height:110px}
+  .f-row select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238D8A83' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
+  .f-row select option{color:#131215;background:#F2F0EC}
+  .f-row input:focus,.f-row select:focus,.f-row textarea:focus{outline:none;border-color:var(--accent)}
+  .f-row.error input,.f-row.error textarea{border-color:#D96C5A}
+  .f-err{display:none;font-size:.8rem;color:#D96C5A}
+  .f-row.error .f-err{display:block}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .c-form .btn-big{align-self:flex-start;margin-top:8px}
+  .c-form .btn-big[disabled]{opacity:.55;pointer-events:none}
+  .form-status{font-size:.95rem;color:var(--muted);min-height:1.4em}
+  .form-status.ok{color:#5FBF77}
+  .form-status.ko{color:#D96C5A}
+  .form-status a{color:var(--fg);border-bottom:1px solid var(--line)}
+  .c-side{display:flex;flex-direction:column;gap:26px;border-left:1px solid var(--line);padding-left:clamp(24px,3vw,48px)}
+  .c-side h3{font-size:1.15rem;letter-spacing:.04em}
+  .c-item small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .c-item a{font-size:1.02rem;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .25s,border-color .25s;word-break:break-all}
+  .c-item a:hover{color:var(--accent);border-color:var(--accent)}
+  .c-note{font-size:.9rem;color:var(--muted);line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .c-note b{color:var(--fg);font-weight:600}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr}.c-side{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:30px}}
+
+  footer{border-top:1px solid var(--line);padding:34px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* reveal fallback: content visible by default; JS sets initial states */
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .grain{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pl-name">Maxence Chainet — Portfolio</div>
+  <div class="pl-count" id="plCount">0</div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span>Voir</span></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Maxence Chainet<sup>&nbsp;©</sup></a>
+    <nav>
+      <a href="#realisations">Réalisations</a>
+      <a href="#services">Services</a>
+      <a href="#apropos">Approche</a>
+      <a href="#contact" class="nav-mail">Contact</a>
+    </nav>
+    <div class="header-meta">Paris, France — <span id="clock">--:--</span></div>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="m-menu" id="mMenu" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+  <div class="m-top">
+    <span class="logo">Maxence Chainet<sup>&nbsp;©</sup></span>
+    <button class="m-close" id="mClose" aria-label="Fermer le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="m-links" aria-label="Navigation mobile">
+    <a href="#realisations"><small>01</small>Réalisations</a>
+    <a href="#services"><small>02</small>Services</a>
+    <a href="#apropos"><small>03</small>Approche</a>
+    <a href="#contact"><small>04</small>Contact</a>
+  </nav>
+  <div class="m-foot">
+    <span>Un projet ? Parlons-en.</span>
+    <a href="mailto:maxence.chainet@gmail.com">maxence.chainet@gmail.com</a>
+    <a href="https://www.linkedin.com/in/maxence-chainet-669128263/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="hero" data-theme="dark">
+    <div class="wrap">
+      <div class="hero-kicker rv-line">Designer &amp; développeur web indépendant</div>
+      <h1 class="hero-title" aria-label="Maxence Chainet">
+        <span class="row" data-split>Maxence</span>
+        <span class="row" data-split>Chainet</span>
+      </h1>
+      <div class="hero-sub">
+        <p class="rv-line">Je conçois des sites qui donnent aux commerces français l'image qu'ils méritent — <b>design sur-mesure, animations soignées, zéro template</b>.</p>
+        <div class="hero-scroll rv-line">Défiler
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee">
+      <span>Sites vitrines <i></i> Identité visuelle <i></i> Animations &amp; interactions <i></i> Référencement local <i></i> Photographie web <i></i></span>
+    </div>
+  </div>
+
+  <section id="realisations" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title" data-split>Réalisations<em>.</em></h2>
+        <span class="sec-count rv-line">( 3 univers — 2026 )</span>
+      </div>
+
+      <article class="work">
+        <a class="work-media" href="du-pain-et-des-idees/index.html" data-cursor="Voir" aria-label="Voir le site Du Pain et des Idées">
+          <span class="work-tag">Boulangerie</span>
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1400&auto=format&fit=crop" alt="Site Du Pain et des Idées — pains artisanaux" loading="lazy">
+        </a>
+        <div class="work-info">
+          <span class="num rv-line">/ 01</span>
+          <h3 data-split>Du Pain et des Idées</h3>
+          <p class="rv-line">Un écrin chaleureux pour une boulangerie parisienne de légende : héritage 1870, typographie de caractère et parallaxe sur le fournil.</p>
+          <div class="work-meta rv-line">
+            <div><small>Secteur</small>Artisanat</div>
+            <div><small>Ville</small>Paris 10ᵉ</div>
+            <div><small>Année</small>2026</div>
+          </div>
+          <a class="link-arrow rv-line" href="du-pain-et-des-idees/index.html">Visiter le site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="work-media" href="le-cafe-du-peintre/index.html" data-cursor="Voir" aria-label="Voir le site Le Café du Peintre">
+          <span class="work-tag">Restaurant</span>
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="Site Le Café du Peintre — table dressée" loading="lazy">
+        </a>
+        <div class="work-info">
+          <span class="num rv-line">/ 02</span>
+          <h3 data-split>Le Café du Peintre</h3>
+          <p class="rv-line">Élégance éditoriale pour un bouchon lyonnais : bordeaux profond, grandes typographies et carte animée digne d'une maison Michelin.</p>
+          <div class="work-meta rv-line">
+            <div><small>Secteur</small>Gastronomie</div>
+            <div><small>Ville</small>Lyon 6ᵉ</div>
+            <div><small>Année</small>2026</div>
+          </div>
+          <a class="link-arrow rv-line" href="le-cafe-du-peintre/index.html">Visiter le site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="work-media" href="la-barbiere-de-saint-paul/index.html" data-cursor="Voir" aria-label="Voir le site La Barbière de Saint Paul">
+          <span class="work-tag">Barbier</span>
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1400&auto=format&fit=crop" alt="Site La Barbière de Saint Paul — barbier au travail" loading="lazy">
+        </a>
+        <div class="work-info">
+          <span class="num rv-line">/ 03</span>
+          <h3 data-split>La Barbière de Saint Paul</h3>
+          <p class="rv-line">Univers sombre et cinématographique pour un barbier bordelais : accents laiton, photos qui reprennent vie au survol, réservation en un clic.</p>
+          <div class="work-meta rv-line">
+            <div><small>Secteur</small>Coiffure</div>
+            <div><small>Ville</small>Bordeaux</div>
+            <div><small>Année</small>2026</div>
+          </div>
+          <a class="link-arrow rv-line" href="la-barbiere-de-saint-paul/index.html">Visiter le site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="services" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title" data-split>Services<em>.</em></h2>
+        <span class="sec-count rv-line">( Ce que je peux faire pour vous )</span>
+      </div>
+      <div class="services-list">
+        <a class="service" href="#contact" data-service="Site vitrine sur-mesure" aria-label="Site vitrine sur-mesure — me contacter à ce sujet">
+          <span class="s-num">01</span>
+          <div>
+            <h3>Site vitrine sur-mesure</h3>
+            <p>Une page ou un site complet, dessiné pour votre établissement — pas un template retouché. Livré prêt à mettre en ligne.</p>
+          </div>
+          <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+        </a>
+        <a class="service" href="#contact" data-service="Identité &amp; direction artistique" aria-label="Identité et direction artistique — me contacter à ce sujet">
+          <span class="s-num">02</span>
+          <div>
+            <h3>Identité &amp; direction artistique</h3>
+            <p>Couleurs, typographies, ton éditorial : une identité cohérente qui raconte votre maison, du logo au moindre bouton.</p>
+          </div>
+          <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+        </a>
+        <a class="service" href="#contact" data-service="Animations &amp; interactions" aria-label="Animations et interactions — me contacter à ce sujet">
+          <span class="s-num">03</span>
+          <div>
+            <h3>Animations &amp; interactions</h3>
+            <p>Des mouvements sobres et fluides qui donnent de la vie sans jamais ralentir la page — le détail qui fait la différence.</p>
+          </div>
+          <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+        </a>
+        <a class="service" href="#contact" data-service="Visibilité locale" aria-label="Visibilité locale — me contacter à ce sujet">
+          <span class="s-num">04</span>
+          <div>
+            <h3>Visibilité locale</h3>
+            <p>Fiche Google Business, référencement local et vitesse de chargement : pour être trouvé par les clients de votre quartier.</p>
+          </div>
+          <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos" data-theme="dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title" data-split>Approche<em>.</em></h2>
+        <span class="sec-count rv-line">( Simple, direct, sans jargon )</span>
+      </div>
+      <div class="apropos-grid">
+        <div class="apropos-txt">
+          <p class="big rv-line">Votre métier, c'est votre établissement. <em>Le mien, c'est de donner envie d'en pousser la porte.</em></p>
+          <p class="rv-line">Je viens du terrain commercial : je sais qu'un site n'est pas une œuvre d'art, c'est un vendeur qui travaille pour vous 24h/24. Chaque projet commence par une vraie conversation sur vos clients, et se termine quand le site en amène de nouveaux.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar rv-line"><b>01</b><div><strong>Un seul interlocuteur</strong><small>Du premier café à la mise en ligne : moi. Pas d'agence, pas d'intermédiaire, pas de mauvaise surprise.</small></div></div>
+          <div class="pillar rv-line"><b>07j</b><div><strong>Première maquette en 7 jours</strong><small>Vous voyez très vite à quoi ressemblera votre site — et on ajuste ensemble, autant qu'il faut.</small></div></div>
+          <div class="pillar rv-line"><b>100%</b><div><strong>Sur-mesure</strong><small>Design, textes, photos : tout est pensé pour votre établissement. Aucun template, aucun site qui ressemble au voisin.</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" data-theme="dark">
+    <div class="wrap">
+      <div class="avail rv-line"><i></i>Disponible — devis gratuit sous 48h</div>
+      <h2 class="contact-title" aria-label="Travaillons ensemble">
+        <span class="row" data-split>Travaillons</span>
+        <span class="row" data-split>ensemble</span>
+      </h2>
+
+      <div class="contact-grid rv-line">
+        <form class="c-form" id="contactForm" novalidate>
+          <div class="f-row" data-field>
+            <label for="f-nom">Votre nom <b>*</b></label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+            <span class="f-err">Indiquez votre nom pour que je sache à qui je réponds.</span>
+          </div>
+          <div class="f-row">
+            <label for="f-etab">Votre établissement</label>
+            <input id="f-etab" name="etablissement" type="text" autocomplete="organization" placeholder="Restaurant, boutique, salon…">
+          </div>
+          <div class="f-row" data-field>
+            <label for="f-email">Votre email <b>*</b></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <span class="f-err">Un email valide est nécessaire pour vous répondre (ex : nom@domaine.fr).</span>
+          </div>
+          <div class="f-row">
+            <label for="f-sujet">Votre besoin</label>
+            <select id="f-sujet" name="sujet">
+              <option>Site vitrine sur-mesure</option>
+              <option>Identité &amp; direction artistique</option>
+              <option>Animations &amp; interactions</option>
+              <option>Visibilité locale</option>
+              <option>Autre / je ne sais pas encore</option>
+            </select>
+          </div>
+          <div class="f-row" data-field>
+            <label for="f-msg">Votre projet <b>*</b></label>
+            <textarea id="f-msg" name="message" rows="4" required placeholder="Parlez-moi de votre établissement et de ce que vous aimeriez…"></textarea>
+            <span class="f-err">Quelques mots sur votre projet suffisent.</span>
+          </div>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn-big magnetic" type="submit" id="formSubmit">
+            <span class="fill"></span>
+            <span class="btn-label">Envoyer ma demande</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="c-side">
+          <h3>En direct</h3>
+          <div class="c-item">
+            <small>Email</small>
+            <a href="mailto:maxence.chainet@gmail.com">maxence.chainet@gmail.com</a>
+          </div>
+          <div class="c-item">
+            <small>LinkedIn</small>
+            <a href="https://www.linkedin.com/in/maxence-chainet-669128263/" target="_blank" rel="noopener">Maxence Chainet ↗</a>
+          </div>
+          <div class="c-note"><b>Réponse sous 48h.</b> Premier échange sans engagement, devis gratuit — et si le projet ne me correspond pas, je vous le dis franchement.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Maxence Chainet</span>
+    <a href="https://www.linkedin.com/in/maxence-chainet-669128263/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">LinkedIn ↗</a>
+    <span>Conçu &amp; développé par mes soins</span>
+    <span>Paris, France</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Paris clock */
+  const clock=document.getElementById('clock');
+  const tick=()=>{clock.textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).format(new Date());};
+  tick();setInterval(tick,30000);
+
+  /* marquee: duplicate for seamless loop */
+  const mq=document.getElementById('marquee');
+  mq.innerHTML=mq.innerHTML.repeat(4);
+
+  /* If GSAP failed to load, show everything and bail */
+  if(!(window.gsap&&window.ScrollTrigger)||reduced){
+    document.body.classList.add('no-anim');
+    if(window.gsap&&reduced){document.getElementById('preloader').style.display='none';}
+    else{const pl=document.getElementById('preloader');if(pl)pl.style.display='none';}
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Native scrolling — ScrollTrigger listens to the window scroll directly.
+     Anchor links use CSS scroll-behavior (html.native-smooth, added by the
+     essentials script below). */
+
+  /* ---------- split text into chars ---------- */
+  document.querySelectorAll('[data-split]').forEach(el=>{
+    const text=el.textContent;
+    el.textContent='';
+    [...text].forEach(c=>{
+      const s=document.createElement('span');
+      s.className='ch';
+      s.innerHTML=c===' '?'&nbsp;':c;
+      el.appendChild(s);
+    });
+  });
+
+  /* initial hidden states (JS-only so content survives without JS) */
+  gsap.set('.hero-title .ch',{yPercent:115});
+  gsap.set('.hero .rv-line',{y:34,opacity:0});
+  gsap.set('header',{y:-24,opacity:0});
+
+  /* ---------- preloader ---------- */
+  const plCount={v:0};
+  const pl=document.getElementById('preloader');
+  const intro=gsap.timeline();
+  intro
+    .to(plCount,{v:100,duration:1.6,ease:'power2.inOut',
+      onUpdate:()=>{document.getElementById('plCount').textContent=Math.round(plCount.v);}})
+    .to(pl,{yPercent:-100,duration:.9,ease:'power4.inOut'},'+=0.15')
+    .set(pl,{display:'none'})
+    .to('.hero-title .ch',{yPercent:0,duration:1.15,ease:'power4.out',stagger:.028},'-=0.55')
+    .to('header',{y:0,opacity:1,duration:.8,ease:'power3.out'},'-=0.8')
+    .to('.hero .rv-line',{y:0,opacity:1,duration:.9,ease:'power3.out',stagger:.09},'-=0.7');
+
+  /* ---------- hero parallax out ---------- */
+  gsap.to('.hero-title',{yPercent:-14,opacity:.25,ease:'none',
+    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- marquee scroll-speed drift ---------- */
+  const track=document.getElementById('marquee');
+  const loop=gsap.to(track,{xPercent:-25,ease:'none',duration:18,repeat:-1});
+  let tsTarget=1;
+  ScrollTrigger.create({
+    onUpdate:self=>{tsTarget=gsap.utils.clamp(-2.5,2.5,1+self.getVelocity()/1000);}
+  });
+  gsap.ticker.add(()=>{
+    tsTarget+=(1-tsTarget)*.05;                      /* drift back to normal speed */
+    loop.timeScale(loop.timeScale()+(tsTarget-loop.timeScale())*.2);
+  });
+
+  /* ---------- theme morph (dark <-> light) ---------- */
+  const themes={
+    dark:{'--bg':'#0E0E10','--fg':'#F2F0EC','--muted':'#8D8A83','--line':'rgba(242,240,236,.14)'},
+    light:{'--bg':'#F2F0EC','--fg':'#131215','--muted':'#6E6A62','--line':'rgba(19,18,21,.14)'}
+  };
+  document.querySelectorAll('[data-theme]').forEach(sec=>{
+    const t=themes[sec.dataset.theme];
+    ScrollTrigger.create({
+      trigger:sec,start:'top 55%',end:'bottom 55%',
+      onEnter:()=>gsap.to('body',{...t,duration:.65,ease:'power2.out'}),
+      onEnterBack:()=>gsap.to('body',{...t,duration:.65,ease:'power2.out'})
+    });
+  });
+
+  /* ---------- section reveals ---------- */
+  document.querySelectorAll('section:not(.hero) [data-split]').forEach(el=>{
+    gsap.set(el.querySelectorAll('.ch'),{yPercent:115});
+    ScrollTrigger.create({trigger:el,start:'top 86%',once:true,
+      onEnter:()=>gsap.to(el.querySelectorAll('.ch'),{yPercent:0,duration:1,ease:'power4.out',stagger:.02})});
+  });
+  document.querySelectorAll('section:not(.hero) .rv-line, .service, .pillar').forEach(el=>{
+    gsap.set(el,{y:36,opacity:0});
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,
+      onEnter:()=>gsap.to(el,{y:0,opacity:1,duration:.95,ease:'power3.out'})});
+  });
+
+  /* headings need overflow hidden rows */
+  document.querySelectorAll('[data-split]').forEach(el=>{el.style.overflow='hidden';el.style.display=el.classList.contains('row')?'block':'inline-block';el.style.verticalAlign='bottom';});
+
+  /* ---------- work image parallax ---------- */
+  document.querySelectorAll('.work-media img').forEach(img=>{
+    gsap.fromTo(img,{yPercent:-10},{yPercent:0,ease:'none',
+      scrollTrigger:{trigger:img.closest('.work-media'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* ---------- contact title scrub ---------- */
+  gsap.fromTo('.contact-title',{scale:.92,opacity:.35},{scale:1,opacity:1,ease:'none',
+    scrollTrigger:{trigger:'.contact',start:'top 80%',end:'center 55%',scrub:true}});
+
+  /* ---------- custom cursor ---------- */
+  const dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;
+      document.body.classList.add('cursor-on');
+      dot.style.left=mx+'px';dot.style.top=my+'px';});
+    gsap.ticker.add(()=>{rx+=(mx-rx)*.14;ry+=(my-ry)*.14;
+      ring.style.left=rx+'px';ring.style.top=ry+'px';});
+    document.querySelectorAll('[data-cursor]').forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('is-label'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('is-label'));
+    });
+    document.querySelectorAll('a:not([data-cursor]),button,.service').forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('is-hover'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('is-hover'));
+    });
+  }else{dot.style.display='none';ring.style.display='none';}
+
+  /* ---------- magnetic buttons ---------- */
+  document.querySelectorAll('.magnetic').forEach(btn=>{
+    const strength=28;
+    btn.addEventListener('mousemove',e=>{
+      const r=btn.getBoundingClientRect();
+      gsap.to(btn,{x:(e.clientX-r.left-r.width/2)/r.width*strength,
+                   y:(e.clientY-r.top-r.height/2)/r.height*strength,
+                   duration:.4,ease:'power3.out'});
+    });
+    btn.addEventListener('mouseleave',()=>gsap.to(btn,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));
+  });
+})();
+</script>
+<script>
+/* Essentials: burger menu, contact form, service prefill — run even without GSAP */
+(function(){
+  'use strict';
+
+  /* native smooth anchor scrolling only when Lenis isn't driving the scroll */
+  if(!window.__lenis)document.documentElement.classList.add('native-smooth');
+
+  /* ---------- burger menu ---------- */
+  const menu=document.getElementById('mMenu'),
+        burger=document.getElementById('burger'),
+        mClose=document.getElementById('mClose');
+  const openMenu=()=>{
+    menu.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    document.documentElement.style.overflow='hidden';
+    if(window.__lenis)window.__lenis.stop();
+    mClose.focus();
+  };
+  const closeMenu=()=>{
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.documentElement.style.overflow='';
+    if(window.__lenis)window.__lenis.start();
+  };
+  burger.addEventListener('click',openMenu);
+  mClose.addEventListener('click',()=>{closeMenu();burger.focus();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();burger.focus();}});
+  menu.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',()=>{
+      closeMenu();
+      const el=document.querySelector(a.getAttribute('href'));
+      if(el)setTimeout(()=>{
+        if(window.__lenis)window.__lenis.scrollTo(el);
+        else el.scrollIntoView({behavior:'smooth'});
+      },60);
+    });
+  });
+
+  /* ---------- service rows pre-fill the form ---------- */
+  const sujet=document.getElementById('f-sujet');
+  document.querySelectorAll('.service[data-service]').forEach(s=>{
+    s.addEventListener('click',()=>{
+      const v=s.dataset.service;
+      [...sujet.options].forEach(o=>{if(o.text===v)sujet.value=o.text;});
+    });
+  });
+
+  /* ---------- contact form (FormSubmit AJAX + mailto fallback) ---------- */
+  const form=document.getElementById('contactForm'),
+        statusEl=document.getElementById('formStatus'),
+        btn=document.getElementById('formSubmit'),
+        btnLabel=btn.querySelector('.btn-label');
+  const F={
+    nom:document.getElementById('f-nom'),
+    email:document.getElementById('f-email'),
+    msg:document.getElementById('f-msg')
+  };
+  const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const check=el=>{
+    const row=el.closest('.f-row');
+    const bad=(el===F.email)?!emailOk(el.value.trim()):el.value.trim().length===0;
+    row.classList.toggle('error',bad);
+    return !bad;
+  };
+  Object.values(F).forEach(el=>{
+    el.addEventListener('blur',()=>{if(el.value.trim()!=='')check(el);});
+    el.addEventListener('input',()=>el.closest('.f-row').classList.remove('error'));
+  });
+
+  const mailtoFallback=()=>{
+    const s=encodeURIComponent('Projet — '+(form.sujet.value||'site web'));
+    const b=encodeURIComponent(
+      'Nom : '+F.nom.value+'\nÉtablissement : '+form.etablissement.value+'\nEmail : '+F.email.value+'\n\n'+F.msg.value);
+    return 'mailto:maxence.chainet@gmail.com?subject='+s+'&body='+b;
+  };
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const bad=[F.nom,F.email,F.msg].filter(el=>!check(el));
+    if(bad.length){bad[0].focus();return;}
+    if(form._honey.value){btnLabel.textContent='Message envoyé';return;} /* bot */
+
+    btn.disabled=true;btnLabel.textContent='Envoi en cours…';
+    statusEl.className='form-status';statusEl.textContent='';
+    const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),15000);
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/maxence.chainet@gmail.com',{
+        method:'POST',signal:ctrl.signal,
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          Nom:F.nom.value.trim(),
+          Etablissement:form.etablissement.value.trim()||'—',
+          Email:F.email.value.trim(),
+          Besoin:form.sujet.value,
+          Message:F.msg.value.trim(),
+          _subject:'Portfolio — nouveau contact de '+F.nom.value.trim(),
+          _template:'table'
+        })
+      });
+      clearTimeout(to);
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      btnLabel.textContent='Message envoyé ✓';
+      statusEl.className='form-status ok';
+      statusEl.textContent='Merci '+F.nom.value.trim().split(' ')[0]+' ! Je reviens vers vous sous 48h.';
+      form.querySelectorAll('input:not(.hp),textarea').forEach(i=>i.value='');
+    }catch(err){
+      clearTimeout(to);
+      btn.disabled=false;btnLabel.textContent='Envoyer ma demande';
+      statusEl.className='form-status ko';
+      statusEl.innerHTML='L\'envoi n\'a pas abouti (connexion ?). Réessayez, ou <a href="'+mailtoFallback()+'">écrivez-moi directement par email</a> — votre message est prêt à coller.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

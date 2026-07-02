@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du Pain et des Idées — Boulangerie artisanale, Paris 10e</title>
+<meta name="description" content="Boulangerie artisanale au 34 rue Yves Toudic, Paris 10e. Pain des Amis, escargots chocolat-pistache, viennoiseries au levain naturel depuis 2002.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B2417'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23C08A3E' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF5EC;
+    --cream-2:#F3EBDC;
+    --ink:#3B2417;
+    --ink-soft:#6B4A33;
+    --accent:#96530F;
+    --accent-deep:#7A3E08;
+    --gold:#C08A3E;
+    --line:#E4D6BF;
+    --radius:14px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cabin',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:500;line-height:1.12}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none;cursor:pointer}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* ---------- reveal animations ---------- */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s var(--ease)}
+  .rv.vis{opacity:1;transform:none}
+  .rv[data-d="1"]{transition-delay:.08s}
+  .rv[data-d="2"]{transition-delay:.16s}
+  .rv[data-d="3"]{transition-delay:.24s}
+  .rv[data-d="4"]{transition-delay:.32s}
+
+  /* ---------- header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:100;padding:22px 0;transition:background .35s ease,box-shadow .35s ease,padding .35s ease}
+  header.solid{background:rgba(250,245,236,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:14px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Fraunces',serif;font-size:1.35rem;letter-spacing:.01em;color:#fff;transition:color .35s}
+  header.solid .logo{color:var(--ink)}
+  .logo em{font-style:italic;color:var(--gold)}
+  nav{display:flex;gap:34px;align-items:center}
+  nav a{font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);position:relative;padding:4px 0;transition:color .35s}
+  header.solid nav a{color:var(--ink-soft)}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+  nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-cta{border:1.5px solid var(--gold);border-radius:999px;padding:9px 20px !important;color:#fff}
+  header.solid .nav-cta{color:var(--accent-deep)}
+  .nav-cta:hover{background:var(--gold);color:#fff !important}
+  .nav-cta::after{display:none}
+  @media(max-width:860px){nav a:not(.nav-cta){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+  .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2000&auto=format&fit=crop') center/cover;animation:kenburns 18s var(--ease) both}
+  @keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,16,6,.35) 0%,rgba(30,16,6,.15) 40%,rgba(30,16,6,.78) 100%)}
+  .hero-content{position:relative;z-index:2;width:100%;padding:0 0 9vh}
+  .hero-kicker{display:inline-flex;align-items:center;gap:12px;font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+  .hero-kicker::before{content:"";width:44px;height:1.5px;background:var(--gold)}
+  .hero h1{font-size:clamp(3rem,8.5vw,6.8rem);font-weight:400;max-width:14ch}
+  .hero h1 em{font-style:italic;color:#F2D8A7}
+  .hero p{margin-top:20px;max-width:46ch;font-size:1.08rem;color:rgba(255,255,255,.88)}
+  .hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:16px 30px;border-radius:999px;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
+  .btn:active{transform:scale(.97)}
+  .btn-solid{background:var(--gold);color:#2A1708}
+  .btn-solid:hover{background:#D69C4B;transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .scroll-hint{position:absolute;right:40px;bottom:40px;z-index:2;color:rgba(255,255,255,.8);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;writing-mode:vertical-rl}
+  .scroll-hint span{display:block;width:1.5px;height:52px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
+  .scroll-hint span::after{content:"";position:absolute;inset:0;background:#fff;animation:scrollline 2.2s ease-in-out infinite}
+  @keyframes scrollline{0%{transform:translateY(-100%)}55%{transform:translateY(0)}100%{transform:translateY(100%)}}
+  @media(max-width:700px){.scroll-hint{display:none}}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:18px 0;border-block:1px solid var(--ink)}
+  .marquee-track{display:flex;gap:56px;width:max-content;animation:marquee 30s linear infinite;font-family:'Fraunces',serif;font-size:1.05rem;font-style:italic;white-space:nowrap}
+  .marquee-track span{display:flex;align-items:center;gap:56px}
+  .marquee svg{width:14px;height:14px;color:var(--gold);flex:none}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:110px 0}
+  .kicker{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .kicker::before{content:"";width:38px;height:1.5px;background:var(--gold)}
+  .h2{font-size:clamp(2rem,4.5vw,3.4rem);max-width:22ch}
+  .h2 em{font-style:italic;color:var(--accent)}
+
+  /* histoire */
+  .histoire{background:var(--cream)}
+  .histoire-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+  .histoire-img{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/4.7}
+  .histoire-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .histoire-img:hover img{transform:scale(1.05)}
+  .histoire-badge{position:absolute;left:22px;bottom:22px;background:rgba(250,245,236,.95);backdrop-filter:blur(6px);border-radius:12px;padding:16px 22px;box-shadow:0 18px 40px -18px rgba(59,36,23,.45)}
+  .histoire-badge b{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--accent);display:block;line-height:1}
+  .histoire-badge small{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .histoire-txt p{margin:18px 0;color:var(--ink-soft);max-width:54ch}
+  .stats{display:flex;gap:44px;margin-top:36px;flex-wrap:wrap}
+  .stat b{font-family:'Fraunces',serif;font-size:2.3rem;color:var(--accent);display:block;line-height:1.1}
+  .stat small{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  @media(max-width:900px){.histoire-grid{grid-template-columns:1fr;gap:44px}}
+
+  /* specialites */
+  .specialites{background:var(--cream-2)}
+  .spec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+  .spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{background:var(--cream);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -25px rgba(59,36,23,.35)}
+  .card-img{aspect-ratio:4/3.4;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .card:hover .card-img img{transform:scale(1.08)}
+  .card-body{padding:22px 22px 26px}
+  .card-tag{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .card h3{font-size:1.32rem;margin:8px 0 8px}
+  .card p{font-size:.92rem;color:var(--ink-soft)}
+  @media(max-width:1000px){.spec-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.spec-grid{grid-template-columns:1fr}}
+
+  /* savoir-faire */
+  .savoir{position:relative;color:#fff;overflow:hidden;padding:150px 0}
+  .savoir-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1568254183919-78a4f43a2877?q=80&w=1800&auto=format&fit=crop') center/cover fixed}
+  @supports (-webkit-touch-callout:none){.savoir-bg{background-attachment:scroll}}
+  .savoir::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,16,6,.82),rgba(30,16,6,.45))}
+  .savoir .wrap{position:relative;z-index:2}
+  .savoir .kicker{color:var(--gold)}
+  .savoir h2{font-size:clamp(2rem,4.5vw,3.2rem);max-width:20ch}
+  .savoir p{margin-top:22px;max-width:52ch;color:rgba(255,255,255,.85)}
+  .savoir-points{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px;max-width:820px}
+  .point{border-left:2px solid var(--gold);padding-left:18px}
+  .point b{font-family:'Fraunces',serif;font-size:1.12rem;display:block;margin-bottom:6px}
+  .point small{color:rgba(255,255,255,.75);font-size:.88rem;line-height:1.5;display:block}
+  @media(max-width:760px){.savoir-points{grid-template-columns:1fr}}
+
+  /* infos */
+  .infos-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .horaires{margin-top:30px;border-top:1px solid var(--line)}
+  .horaires li{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--line);font-size:.98rem;list-style:none}
+  .horaires li span:first-child{font-weight:600}
+  .horaires .closed span:last-child{color:#A33B2E;font-weight:600}
+  .adresse-card{background:var(--ink);color:var(--cream);border-radius:var(--radius);padding:46px 44px;position:relative;overflow:hidden}
+  .adresse-card::before{content:"";position:absolute;top:-70px;right:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(192,138,62,.35),transparent 70%)}
+  .adresse-card h3{font-size:1.7rem;margin-bottom:22px}
+  .adresse-line{display:flex;gap:14px;align-items:flex-start;margin:16px 0;color:rgba(250,245,236,.88)}
+  .adresse-line svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:3px}
+  .adresse-card .btn{margin-top:26px;background:var(--gold);color:#2A1708}
+  .adresse-card .btn:hover{background:#D69C4B}
+  .adresse-line a{border-bottom:1px solid rgba(250,245,236,.35);transition:color .25s,border-color .25s}
+  .adresse-line a:hover{color:var(--gold);border-color:var(--gold)}
+
+  /* back to portfolio */
+  .back-portfolio{position:fixed;left:18px;bottom:18px;z-index:500;display:inline-flex;align-items:center;gap:9px;background:rgba(59,36,23,.92);color:var(--cream);backdrop-filter:blur(8px);border-radius:999px;padding:12px 20px;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+  .back-portfolio:hover{transform:translateY(-2px);background:var(--accent-deep)}
+  .back-portfolio svg{width:14px;height:14px;flex:none}
+  @media(max-width:900px){.infos-grid{grid-template-columns:1fr;gap:44px}}
+
+  /* footer */
+  footer{background:var(--ink);color:rgba(250,245,236,.75);padding:54px 0 34px;border-top:1px solid rgba(250,245,236,.12)}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+  footer .logo{color:var(--cream);font-size:1.2rem}
+  .disclaimer{margin-top:30px;padding-top:22px;border-top:1px solid rgba(250,245,236,.12);font-size:.78rem;color:rgba(250,245,236,.45);line-height:1.6}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .rv{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body id="top">
+
+<header id="header">
+  <div class="wrap">
+    <a class="logo" href="#top">Du Pain <em>et des</em> Idées</a>
+    <nav>
+      <a href="#histoire">La Maison</a>
+      <a href="#specialites">Spécialités</a>
+      <a href="#savoir">Savoir-faire</a>
+      <a href="#infos" class="nav-cta">Nous trouver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-kicker">Boulangerie artisanale · Paris Xᵉ</div>
+      <h1>Le pain comme <em>autrefois</em>, le goût avant tout</h1>
+      <p>Dans une boutique classée de 1870, chaque pain est pétri, façonné et cuit sur place, à partir de farines issues de l'agriculture biologique et d'un levain naturel.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#specialites">Découvrir nos spécialités</a>
+        <a class="btn btn-ghost" href="#infos">Horaires &amp; accès</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Défiler <span></span></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>Pain des Amis <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg> Escargot chocolat-pistache <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg> Chausson à la pomme fraîche <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg> Croissant au beurre <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg> Levain naturel <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
+  </div>
+</div>
+
+<section class="histoire" id="histoire">
+  <div class="wrap histoire-grid">
+    <div class="histoire-img rv">
+      <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?q=80&w=1200&auto=format&fit=crop" alt="Miche de pain au levain sur plan de travail fariné" loading="lazy">
+      <div class="histoire-badge">
+        <b>1870</b>
+        <small>Façade classée</small>
+      </div>
+    </div>
+    <div class="histoire-txt">
+      <div class="kicker rv">La Maison</div>
+      <h2 class="h2 rv" data-d="1">Une boutique historique, un artisan <em>passionné</em></h2>
+      <p class="rv" data-d="2">Au coin de la rue Yves Toudic et de la rue de Marseille, la boutique a conservé ses plafonds de verre peints et ses miroirs biseautés d'époque — un décor inscrit à l'inventaire des monuments historiques.</p>
+      <p class="rv" data-d="2">Depuis 2002, la maison y fait revivre la grande tradition boulangère française : des matières premières naturelles, majoritairement issues de l'agriculture biologique, des fermentations lentes et un façonnage entièrement manuel.</p>
+      <div class="stats rv" data-d="3">
+        <div class="stat"><b>2002</b><small>Reprise de la maison</small></div>
+        <div class="stat"><b>100%</b><small>Fait sur place</small></div>
+        <div class="stat"><b>Bio</b><small>Farines sélectionnées</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specialites" id="specialites">
+  <div class="wrap">
+    <div class="spec-head">
+      <div>
+        <div class="kicker rv">La vitrine</div>
+        <h2 class="h2 rv" data-d="1">Nos <em>spécialités</em></h2>
+      </div>
+      <p class="rv" data-d="2" style="max-width:36ch;color:var(--ink-soft)">Des recettes signatures devenues cultes, préparées chaque matin dans notre fournil.</p>
+    </div>
+    <div class="spec-grid">
+      <article class="card rv">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=900&auto=format&fit=crop" alt="Pain des Amis, croûte dorée et croustillante" loading="lazy"></div>
+        <div class="card-body">
+          <span class="card-tag">Signature</span>
+          <h3>Pain des Amis</h3>
+          <p>Notre pain emblématique : mie aérée, croûte épaisse et notes fumées. Fermentation lente de plusieurs heures.</p>
+        </div>
+      </article>
+      <article class="card rv" data-d="1">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=900&auto=format&fit=crop" alt="Croissants pur beurre feuilletés" loading="lazy"></div>
+        <div class="card-body">
+          <span class="card-tag">Viennoiserie</span>
+          <h3>Croissant au beurre</h3>
+          <p>Un feuilletage lent au beurre fin, croustillant dehors, fondant dedans. Le classique dans toute sa noblesse.</p>
+        </div>
+      </article>
+      <article class="card rv" data-d="2">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?q=80&w=900&auto=format&fit=crop" alt="Escargots chocolat-pistache, spécialité de la maison" loading="lazy"></div>
+        <div class="card-body">
+          <span class="card-tag">Culte</span>
+          <h3>Escargot chocolat-pistache</h3>
+          <p>Une brioche roulée à la crème de pistache et aux pépites de chocolat — la douceur qui a fait notre réputation.</p>
+        </div>
+      </article>
+      <article class="card rv" data-d="3">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?q=80&w=900&auto=format&fit=crop" alt="Chausson à la pomme au feuilletage caramélisé" loading="lazy"></div>
+        <div class="card-body">
+          <span class="card-tag">Tradition</span>
+          <h3>Chausson à la pomme fraîche</h3>
+          <p>Une pomme entière compotée minute dans un feuilletage caramélisé. Rien d'autre, et c'est bien assez.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="savoir" id="savoir">
+  <div class="savoir-bg"></div>
+  <div class="wrap">
+    <div class="kicker rv">Savoir-faire</div>
+    <h2 class="rv" data-d="1">Des gestes transmis, un temps respecté</h2>
+    <p class="rv" data-d="2">Ici, pas de raccourci : le levain est rafraîchi chaque jour, les pâtes reposent le temps qu'il faut, et chaque pièce passe entre les mains de nos boulangers avant d'entrer au four.</p>
+    <div class="savoir-points">
+      <div class="point rv" data-d="1"><b>Levain naturel</b><small>Cultivé et entretenu au fournil, pour des pains digestes qui se conservent.</small></div>
+      <div class="point rv" data-d="2"><b>Farines biologiques</b><small>Sélectionnées auprès de meuniers partenaires, moulues sur meule de pierre.</small></div>
+      <div class="point rv" data-d="3"><b>Façonnage manuel</b><small>Chaque pain est façonné à la main, jamais deux fois exactement le même.</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap infos-grid">
+    <div>
+      <div class="kicker rv">Infos pratiques</div>
+      <h2 class="h2 rv" data-d="1">Venez <em>tôt</em>, repartez heureux</h2>
+      <ul class="horaires rv" data-d="2">
+        <li><span>Lundi — Vendredi</span><span>7h00 – 19h30</span></li>
+        <li class="closed"><span>Samedi</span><span>Fermé</span></li>
+        <li class="closed"><span>Dimanche</span><span>Fermé</span></li>
+      </ul>
+      <p class="rv" data-d="3" style="margin-top:22px;color:var(--ink-soft);font-size:.95rem">Nos pains sortent du four tout au long de la journée — le Pain des Amis part souvent avant midi.</p>
+    </div>
+    <div class="adresse-card rv" data-d="2">
+      <h3 class="serif">Nous trouver</h3>
+      <div class="adresse-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>34 rue Yves Toudic<br>75010 Paris</span>
+      </div>
+      <div class="adresse-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        <span>Métro Jacques Bonsergent (ligne 5)<br>République à 5 min à pied</span>
+      </div>
+      <div class="adresse-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L17 12l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 6 5a2 2 0 0 1 2-2Z"/></svg>
+        <span><a href="tel:+33142404452">01 42 40 44 52</a></span>
+      </div>
+      <a class="btn" href="https://maps.google.com/?q=Du+Pain+et+des+Id%C3%A9es+34+rue+Yves+Toudic+75010+Paris" target="_blank" rel="noopener">Itinéraire
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="logo" href="#top">Du Pain <em>et des</em> Idées</a>
+      <span style="font-size:.85rem">34 rue Yves Toudic, 75010 Paris — Fermé samedi &amp; dimanche</span>
+    </div>
+    <p class="disclaimer">Maquette de démonstration réalisée à des fins de présentation — site non officiel, non affilié à l'établissement. Photographies d'illustration (Unsplash).</p>
+  </div>
+</footer>
+
+<a class="back-portfolio" href="../index.html" aria-label="Retour au portfolio de Maxence Chainet">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+  Portfolio
+</a>
+
+<script>
+  // header state
+  const header=document.getElementById('header');
+  const onScroll=()=>header.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // duplicate marquee content for seamless loop
+  const mq=document.getElementById('marquee');
+  mq.innerHTML+=mq.innerHTML;
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}
+  }),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

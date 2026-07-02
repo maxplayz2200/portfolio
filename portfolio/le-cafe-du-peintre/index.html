@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Café du Peintre — Bouchon lyonnais, Brotteaux · Lyon 6e</title>
+<meta name="description" content="Bouchon lyonnais authentique au 50 boulevard des Brotteaux, Lyon 6e. Cuisine de mère lyonnaise par Florence Périer, cave de 1 200 références, tradition du mâchon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23571C22'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23C89B5A' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bordeaux:#571C22;
+    --bordeaux-deep:#3E1217;
+    --cream:#F7F1E6;
+    --cream-2:#EFE6D4;
+    --ink:#2B1518;
+    --ink-soft:#6E4A4E;
+    --gold:#A8722A;
+    --gold-soft:#C89B5A;
+    --line:#E0D3BC;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Karla',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif;font-weight:500;line-height:1.1}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none;cursor:pointer}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s var(--ease)}
+  .rv.vis{opacity:1;transform:none}
+  .rv[data-d="1"]{transition-delay:.09s}
+  .rv[data-d="2"]{transition-delay:.18s}
+  .rv[data-d="3"]{transition-delay:.27s}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:100;padding:20px 0;transition:all .35s ease}
+  header.solid{background:rgba(247,241,230,.95);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:13px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Playfair Display',serif;font-size:1.3rem;line-height:1.15}
+  .logo small{display:block;font-family:'Karla',sans-serif;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  nav{display:flex;gap:32px;align-items:center}
+  nav a{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--bordeaux);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+  nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-cta{background:var(--bordeaux);color:var(--cream) !important;border-radius:2px;padding:11px 22px !important;transition:background .25s,transform .25s}
+  .nav-cta:hover{background:var(--bordeaux-deep);transform:translateY(-1px)}
+  .nav-cta::after{display:none}
+  @media(max-width:880px){nav a:not(.nav-cta){display:none}}
+
+  /* hero — editorial split */
+  .hero{min-height:100svh;display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+  .hero-left{display:flex;flex-direction:column;justify-content:center;padding:140px 5vw 80px;position:relative}
+  .hero-kicker{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+  .hero-kicker::before{content:"";width:46px;height:1.5px;background:var(--gold)}
+  .hero h1{font-size:clamp(3.2rem,7.2vw,6.4rem);font-weight:500;letter-spacing:-.02em;color:var(--bordeaux)}
+  .hero h1 em{font-style:italic;color:var(--ink)}
+  .hero-left p{margin-top:26px;max-width:44ch;font-size:1.1rem;color:var(--ink-soft)}
+  .hero-actions{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:17px 32px;border-radius:2px;transition:all .25s var(--ease)}
+  .btn:active{transform:scale(.97)}
+  .btn-solid{background:var(--bordeaux);color:var(--cream)}
+  .btn-solid:hover{background:var(--bordeaux-deep);transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(87,28,34,.55)}
+  .btn-line{border:1.5px solid var(--bordeaux);color:var(--bordeaux)}
+  .btn-line:hover{background:var(--bordeaux);color:var(--cream);transform:translateY(-2px)}
+  .hero-right{position:relative;overflow:hidden;min-height:60vh}
+  .hero-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:heroin 1.6s var(--ease) both}
+  @keyframes heroin{from{transform:scale(1.15);opacity:.4}to{transform:scale(1);opacity:1}}
+  .hero-frame{position:absolute;inset:26px;border:1px solid rgba(247,241,230,.55);pointer-events:none}
+  .hero-label{position:absolute;left:26px;bottom:26px;right:26px;background:rgba(43,21,24,.72);backdrop-filter:blur(8px);color:var(--cream);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .hero-label b{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:1.05rem}
+  .hero-label span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-left{padding:130px 24px 60px}.hero-right{min-height:52vh}}
+
+  /* bandeau labels */
+  .labels{background:var(--bordeaux);color:var(--cream);padding:26px 0}
+  .labels .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .label-item{display:flex;align-items:center;gap:12px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:rgba(247,241,230,.9)}
+  .label-item svg{width:18px;height:18px;color:var(--gold-soft);flex:none}
+  @media(max-width:760px){.labels .wrap{justify-content:flex-start}}
+
+  section{padding:110px 0}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+  .kicker::before{content:"";width:40px;height:1.5px;background:var(--gold)}
+  .h2{font-size:clamp(2.1rem,4.6vw,3.6rem);color:var(--bordeaux);letter-spacing:-.01em}
+  .h2 em{font-style:italic;color:var(--ink)}
+
+  /* maison */
+  .maison-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .maison-txt p{margin:18px 0;color:var(--ink-soft);max-width:52ch}
+  .maison-quote{margin-top:34px;border-left:2px solid var(--gold);padding:6px 0 6px 24px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--bordeaux);line-height:1.5}
+  .maison-imgs{position:relative}
+  .maison-imgs .img-a{border-radius:2px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:26px 26px 0 -1px var(--cream-2)}
+  .maison-imgs img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .maison-imgs .img-a:hover img{transform:scale(1.05)}
+  @media(max-width:900px){.maison-grid{grid-template-columns:1fr;gap:44px}}
+
+  /* carte */
+  .carte{background:var(--bordeaux-deep);color:var(--cream)}
+  .carte .kicker{color:var(--gold-soft)}
+  .carte .h2{color:var(--cream)}
+  .carte .h2 em{color:var(--gold-soft)}
+  .carte-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+  .carte-head p{max-width:38ch;color:rgba(247,241,230,.7)}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
+  .menu-item{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid rgba(247,241,230,.16);transition:padding .3s var(--ease)}
+  .menu-item:hover{padding-left:10px}
+  .menu-item .dots{flex:1;border-bottom:1.5px dotted rgba(247,241,230,.3);transform:translateY(-5px)}
+  .menu-name b{font-family:'Playfair Display',serif;font-weight:500;font-size:1.22rem;display:block;color:var(--cream)}
+  .menu-name small{font-size:.86rem;color:rgba(247,241,230,.62)}
+  .menu-price{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold-soft);white-space:nowrap}
+  .carte-note{margin-top:48px;display:flex;gap:14px;align-items:center;color:rgba(247,241,230,.7);font-size:.92rem}
+  .carte-note svg{width:20px;height:20px;color:var(--gold-soft);flex:none}
+  @media(max-width:860px){.menu-grid{grid-template-columns:1fr}}
+
+  /* machon */
+  .machon-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+  .machon-img{border-radius:2px;overflow:hidden;aspect-ratio:5/4;box-shadow:-26px 26px 0 -1px var(--cream-2)}
+  .machon-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .machon-img:hover img{transform:scale(1.05)}
+  .machon-txt p{margin:18px 0;color:var(--ink-soft);max-width:52ch}
+  .machon-hours{display:inline-flex;align-items:center;gap:14px;margin-top:26px;background:var(--cream-2);border:1px solid var(--line);border-radius:2px;padding:18px 26px}
+  .machon-hours svg{width:26px;height:26px;color:var(--bordeaux);flex:none}
+  .machon-hours b{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--bordeaux);display:block;line-height:1.2}
+  .machon-hours small{color:var(--ink-soft);font-size:.85rem}
+  @media(max-width:900px){.machon-grid{grid-template-columns:1fr;gap:44px}.machon-img{order:-1}}
+
+  /* cave stats */
+  .cave{background:var(--cream-2);padding:80px 0}
+  .cave .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:center}
+  .cave b{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,4rem);color:var(--bordeaux);display:block;line-height:1.1}
+  .cave small{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  @media(max-width:700px){.cave .wrap{grid-template-columns:1fr;gap:30px}}
+
+  /* infos */
+  .infos-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+  .horaires{margin-top:30px;border-top:1px solid var(--line)}
+  .horaires li{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--line);font-size:.98rem;list-style:none}
+  .horaires li span:first-child{font-weight:700}
+  .horaires .closed span:last-child{color:#9C3B32;font-weight:700}
+  .resa-card{background:var(--bordeaux);color:var(--cream);border-radius:2px;padding:48px 44px;position:relative;overflow:hidden}
+  .resa-card::before{content:"";position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,155,90,.3),transparent 70%)}
+  .resa-card h3{font-size:1.8rem;margin-bottom:8px}
+  .resa-card>p{color:rgba(247,241,230,.75);font-size:.95rem}
+  .resa-line{display:flex;gap:14px;align-items:flex-start;margin:18px 0;color:rgba(247,241,230,.9)}
+  .resa-line svg{width:20px;height:20px;color:var(--gold-soft);flex:none;margin-top:3px}
+  .resa-tel{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--cream);display:inline-block;margin:14px 0 4px;transition:color .25s}
+  .resa-tel:hover{color:var(--gold-soft)}
+  .resa-card .btn{margin-top:22px;background:var(--gold);color:#fff}
+  .resa-card .btn:hover{background:var(--gold-soft);color:var(--bordeaux-deep)}
+  @media(max-width:900px){.infos-grid{grid-template-columns:1fr;gap:44px}}
+
+  footer{background:var(--bordeaux-deep);color:rgba(247,241,230,.7);padding:54px 0 34px}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+  footer .logo{color:var(--cream)}
+  .disclaimer{margin-top:30px;padding-top:22px;border-top:1px solid rgba(247,241,230,.14);font-size:.78rem;color:rgba(247,241,230,.4);line-height:1.6}
+
+  /* back to portfolio */
+  .back-portfolio{position:fixed;left:18px;bottom:18px;z-index:500;display:inline-flex;align-items:center;gap:9px;background:rgba(87,28,34,.94);color:var(--cream);backdrop-filter:blur(8px);border-radius:999px;padding:12px 20px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+  .back-portfolio:hover{transform:translateY(-2px);background:var(--bordeaux-deep)}
+  .back-portfolio svg{width:14px;height:14px;flex:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    .rv{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body id="top">
+
+<header id="header">
+  <div class="wrap">
+    <a class="logo" href="#top">Le Café du Peintre<small>Bouchon lyonnais</small></a>
+    <nav>
+      <a href="#maison">La Maison</a>
+      <a href="#carte">La Carte</a>
+      <a href="#machon">Le Mâchon</a>
+      <a href="#resa" class="nav-cta">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-kicker">Brotteaux · Lyon VIᵉ</div>
+    <h1>La cuisine de <em>mère lyonnaise</em></h1>
+    <p>Un bouchon authentique où Florence Périer perpétue la tradition des Mères de Lyon : produits frais du marché chaque matin, plats canailles et générosité en salle.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#resa">Réserver une table</a>
+      <a class="btn btn-line" href="#carte">Voir la carte</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="Table dressée du bouchon, ambiance chaleureuse à la lumière des bougies">
+    <div class="hero-frame"></div>
+    <div class="hero-label">
+      <b>« Ici, on cuisine comme à la maison — en mieux. »</b>
+      <span>Depuis 2009</span>
+    </div>
+  </div>
+</section>
+
+<div class="labels">
+  <div class="wrap">
+    <div class="label-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8.5 22 9.3 17 14l1.2 7L12 17.8 5.8 21 7 14 2 9.3l7-.8Z"/></svg>Label Bouchon Lyonnais</div>
+    <div class="label-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v7a6 6 0 0 1-12 0V3Z"/><path d="M6 5H4a2 2 0 0 0 0 4h2M18 5h2a2 2 0 0 1 0 4h-2M12 16v3M8 22h8"/></svg>Guide Michelin depuis 2014</div>
+    <div class="label-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4c2 0 3.5 1.6 3.5 3.5S18 14 16 14H8c-2 0-3.5-1.6-3.5-3.5S6 7 8 7a4 4 0 0 1 4-4ZM8 14v7M16 14v7M8 18h8"/></svg>Toques Blanches Lyonnaises</div>
+    <div class="label-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21s-4-3-4-9a8 8 0 0 1 16 0c0 6-4 9-4 9M9 9h6M9 13h6"/></svg>Les Francs-Mâchons</div>
+  </div>
+</div>
+
+<section id="maison">
+  <div class="wrap maison-grid">
+    <div class="maison-txt">
+      <div class="kicker rv">La Maison</div>
+      <h2 class="h2 rv" data-d="1">Une affaire de <em>famille</em>, une tradition vivante</h2>
+      <p class="rv" data-d="2">Depuis 2009, Florence Périer fait vivre aux Brotteaux l'esprit des Mères lyonnaises : une cuisine du marché, sincère et généreuse, mitonnée chaque matin avec les produits ramenés des halles.</p>
+      <p class="rv" data-d="2">En salle, son fils Maxime veille sur une cave exceptionnelle de 1 200 références et conseille chaque table avec la même passion — celle qui se transmet, ici, de génération en génération.</p>
+      <div class="maison-quote rv" data-d="3">« Le bouchon, ce n'est pas un décor. C'est une façon de recevoir. »</div>
+    </div>
+    <div class="maison-imgs rv" data-d="1">
+      <div class="img-a"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Salle du restaurant, tables en bois et lumière chaude" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <div class="carte-head">
+      <div>
+        <div class="kicker rv">La Carte</div>
+        <h2 class="h2 rv" data-d="1">Les <em>classiques</em> de la maison</h2>
+      </div>
+      <p class="rv" data-d="2">Une carte courte, qui change au rythme du marché. Voici les incontournables qui ne la quittent jamais.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item rv"><div class="menu-name"><b>Quenelle de brochet</b><small>Sauce homardine, riz pilaf</small></div><span class="dots"></span><span class="menu-price">24 €</span></div>
+      <div class="menu-item rv" data-d="1"><div class="menu-name"><b>Tête de veau braisée</b><small>Au vin rouge, sauce ravigote</small></div><span class="dots"></span><span class="menu-price">23 €</span></div>
+      <div class="menu-item rv" data-d="1"><div class="menu-name"><b>Ris de veau</b><small>À la crème et champignons</small></div><span class="dots"></span><span class="menu-price">28 €</span></div>
+      <div class="menu-item rv" data-d="2"><div class="menu-name"><b>Blanquette de veau</b><small>Comme à la maison, riz crémeux</small></div><span class="dots"></span><span class="menu-price">22 €</span></div>
+      <div class="menu-item rv" data-d="2"><div class="menu-name"><b>Harengs &amp; pommes à l'huile</b><small>Le canaille par excellence</small></div><span class="dots"></span><span class="menu-price">12 €</span></div>
+      <div class="menu-item rv" data-d="3"><div class="menu-name"><b>Cervelle de canut</b><small>Fromage frais, herbes, échalotes</small></div><span class="dots"></span><span class="menu-price">9 €</span></div>
+      <div class="menu-item rv" data-d="3"><div class="menu-name"><b>Sauté de joues de porc</b><small>Mijoté longuement, gratin de macaronis</small></div><span class="dots"></span><span class="menu-price">21 €</span></div>
+      <div class="menu-item rv" data-d="3"><div class="menu-name"><b>Tarte à la praline rose</b><small>La douceur lyonnaise</small></div><span class="dots"></span><span class="menu-price">9 €</span></div>
+    </div>
+    <div class="carte-note rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      Carte donnée à titre indicatif — elle évolue selon le marché et les saisons.
+    </div>
+  </div>
+</section>
+
+<section id="machon">
+  <div class="wrap machon-grid">
+    <div class="machon-img rv">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1300&auto=format&fit=crop" alt="Plat généreux servi à table, tradition du mâchon lyonnais" loading="lazy">
+    </div>
+    <div class="machon-txt">
+      <div class="kicker rv">La tradition</div>
+      <h2 class="h2 rv" data-d="1">Le <em>mâchon</em>, chaque matin</h2>
+      <p class="rv" data-d="2">Héritage des canuts, le mâchon est ce casse-croûte du matin que Lyon a élevé au rang d'institution : cochonnailles, pot de beaujolais et bonne humeur, dès 9 heures.</p>
+      <p class="rv" data-d="2">Membre des Francs-Mâchons depuis 2010, la maison perpétue fièrement ce rituel — l'un des derniers bouchons de Lyon à le proposer tous les jours.</p>
+      <div class="machon-hours rv" data-d="3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><b>9h00 – 10h00</b><small>Du lundi au vendredi, au comptoir</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cave">
+  <div class="wrap">
+    <div class="rv"><b data-count="1200">0</b><small>Références en cave</small></div>
+    <div class="rv" data-d="1"><b data-count="2009" data-plain>0</b><small>La maison depuis</small></div>
+    <div class="rv" data-d="2"><b data-count="100">0</b><small>% cuisine du marché</small></div>
+  </div>
+</div>
+
+<section id="resa">
+  <div class="wrap infos-grid">
+    <div>
+      <div class="kicker rv">Infos pratiques</div>
+      <h2 class="h2 rv" data-d="1">À votre <em>table</em></h2>
+      <ul class="horaires rv" data-d="2">
+        <li><span>Lundi — Vendredi · Mâchon</span><span>9h00 – 10h00</span></li>
+        <li><span>Lundi — Vendredi · Déjeuner</span><span>12h00 – 14h00</span></li>
+        <li class="closed"><span>Samedi</span><span>Fermé</span></li>
+        <li class="closed"><span>Dimanche</span><span>Fermé</span></li>
+      </ul>
+      <p class="rv" data-d="3" style="margin-top:22px;color:var(--ink-soft);font-size:.95rem">La salle étant intime, la réservation est vivement conseillée — surtout en fin de semaine.</p>
+    </div>
+    <div class="resa-card rv" data-d="2">
+      <h3>Réserver</h3>
+      <p>Par téléphone, tout simplement — comme il se doit dans un bouchon.</p>
+      <a class="resa-tel" href="tel:+33478525261">04 78 52 52 61</a>
+      <div class="resa-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>50 boulevard des Brotteaux<br>69006 Lyon</span>
+      </div>
+      <div class="resa-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+        <span>Métro Brotteaux (ligne B) · Parking Gare des Brotteaux</span>
+      </div>
+      <a class="btn" href="https://maps.google.com/?q=Le+Caf%C3%A9+du+Peintre+50+boulevard+des+Brotteaux+69006+Lyon" target="_blank" rel="noopener">Itinéraire
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="logo" href="#top">Le Café du Peintre<small style="color:var(--gold-soft)">Bouchon lyonnais</small></a>
+      <span style="font-size:.85rem">50 bd des Brotteaux, 69006 Lyon — 04 78 52 52 61</span>
+    </div>
+    <p class="disclaimer">Maquette de démonstration réalisée à des fins de présentation — site non officiel, non affilié à l'établissement. Photographies d'illustration (Unsplash). Prix indicatifs.</p>
+  </div>
+</footer>
+
+<a class="back-portfolio" href="../index.html" aria-label="Retour au portfolio de Maxence Chainet">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+  Portfolio
+</a>
+
+<script>
+  const header=document.getElementById('header');
+  const onScroll=()=>header.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      const c=e.target.querySelector('[data-count]');
+      if(c)animateCount(c);
+      io.unobserve(e.target);
+    }
+  }),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  function animateCount(el){
+    const target=+el.dataset.count,dur=1400,t0=performance.now();
+    const fmt=n=>'plain' in el.dataset?String(n):n.toLocaleString('fr-FR');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){el.textContent=fmt(target);return;}
+    (function tick(t){
+      const p=Math.min((t-t0)/dur,1),eased=1-Math.pow(1-p,3);
+      el.textContent=fmt(Math.round(target*eased));
+      if(p<1)requestAnimationFrame(tick);
+    })(t0);
+  }
+</script>
+</body>
+</html>
